@@ -91,7 +91,7 @@ open for it to win.**
 ## Run
 
 ```
-pip install -e ".[dev,llm]"
+pip install -e ".[dev,llm,mcp]"
 pytest
 alibi solve fraud_rule              # one case, no API key needed
 alibi eval --who search             # 210 cases, no API key needed
@@ -103,6 +103,17 @@ alibi eval --who agent --per-kind 3 # 21 cases, costs API credit
 ```
 
 The model is `claude-opus-5-6`. Set `ALIBI_MODEL` to change it.
+
+## Use it from an MCP app
+
+`alibi-mcp` is an MCP server, so an app such as Claude Code can investigate. No separate API key is needed, and the gate
+still decides what counts as proven. The type of incident is hidden from the app.
+
+```
+claude mcp add alibi -- /full/path/to/alibi-mcp
+```
+
+Then ask: *"Open case 7 in alibi and find out why the approval rate fell."*
 
 ## Limits
 
